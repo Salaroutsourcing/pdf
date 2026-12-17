@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Free Private PDF Tools for Your Office | PDF Toolkit</title>
-<meta name="description" content="17 free PDF tools that run 100% in your browser. Merge, split, compress, convert, sign, redact, and build a CV. Your files never leave your device." />
+<meta name="description" content="18 free PDF tools that run 100% in your browser. Merge, split, compress, convert, sign, redact, fit pages to A4, and build a CV. Your files never leave your device." />
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large" />
 <meta property="og:title" content="PDF Toolkit — Your office PDF workspace" />
 <meta property="og:description" content="Private PDF tools for everyday office work. Merge, split, convert and prepare documents in your browser." />
@@ -36,7 +36,7 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "PDF Toolkit",
-  "description": "A 100% client-side PDF utility suite with 17 tools. All processing occurs locally in the browser without uploading document contents. Browser preferences are stored locally.",
+  "description": "A 100% client-side PDF utility suite with 18 tools. All processing occurs locally in the browser without uploading document contents. Browser preferences are stored locally.",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "Web",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -894,6 +894,60 @@ select.field { cursor: pointer; }
   background: #fff;
 }
 
+.pf-stage { margin-top: 16px; }
+.pf-toolbar, .pf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.pf-actions { margin-top: 12px; }
+.pf-toolbar .btn, .pf-actions .btn { width: auto; padding: 8px 12px; }
+.pf-chip {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+.pf-chip.active { background: #3B82F6; border-color: #3B82F6; color: #fff; }
+.pf-page-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-dim);
+  min-width: 92px;
+  text-align: center;
+}
+.pf-canvas-wrap {
+  margin-top: 12px;
+  background: var(--surface-3);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: auto;
+  display: flex;
+  justify-content: center;
+  padding: 8px;
+}
+.pf-canvas-wrap canvas {
+  touch-action: none;
+  cursor: crosshair;
+  background: #e8eef6;
+  border-radius: 4px;
+}
+.pf-canvas-wrap canvas.moving { cursor: grab; }
+.pf-canvas-wrap canvas:focus-visible { outline: 2px solid #3B82F6; outline-offset: 2px; }
+.pf-note {
+  margin-top: 10px;
+  font-size: 11.5px;
+  color: var(--text-dim);
+  line-height: 1.5;
+}
+.pf-sheet { font-size: 12px; color: var(--text-muted); margin-top: 8px; }
+
 .cv-layout {
   display: grid;
   grid-template-columns: 420px 1fr;
@@ -1267,7 +1321,7 @@ select.field { cursor: pointer; }
           • <strong>Encrypted PDFs</strong> are rejected. Open an authorized, unencrypted copy first.<br>
           • <strong>Compression</strong> produces image-only pages, losing selectable text, links and forms. Some files become larger.<br>
           • <strong>File limits</strong>: 100 MB per file and 200 MB per selection. Complex PDFs can exhaust browser memory below those limits.</p>
-          <p>Always review downloaded documents. Signature images are not certificate-based digital signatures. Cropping hides content; use redaction to remove it. Redaction rasterizes every page and removes original text, attachments and metadata.</p>
+          <p>Always review downloaded documents. Signature images are not certificate-based digital signatures. Cropping hides content; use redaction to remove it. Redaction rasterizes every page and removes original text, attachments and metadata. Fit &amp; Crop saves image pages so the download matches the preview; selectable text, links and forms are not kept.</p>
         </div>
       </div>
 
@@ -1629,6 +1683,7 @@ const I = {
   numbers: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg>',
   watermark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l3.3 6.7 7.4 1.1-5.4 5.2 1.3 7.4L12 19.4l-6.6 3.5 1.3-7.4-5.4-5.2 7.4-1.1L12 2.5z"/></svg>',
   crop: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v14a2 2 0 002 2h14M18 22V8a2 2 0 00-2-2H2"/></svg>',
+  pagefit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><rect x="7" y="7" width="10" height="10" rx="1"/><path d="M12 9.5v5M9.5 12h5"/></svg>',
   sign: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>',
   redact: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/><path d="M2 2l20 20"/></svg>',
   cv: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>',
@@ -2446,6 +2501,442 @@ const toolCrop = {
   }
 };
 
+const toolPageFit = {
+  html: `<div>${dropUI('pfIn', 'Drop a PDF', 'Crop on the page, fit every page to A4, then center or drag the content')}<div id="pfInfo" style="font-size:12px; color:var(--text-muted); margin-top:10px;"></div><div id="pfStage" class="pf-stage" hidden><div class="pf-toolbar"><button type="button" class="pf-chip active" id="pfModeCrop" aria-pressed="true">Crop</button><button type="button" class="pf-chip" id="pfModeMove" aria-pressed="false">Move</button><button type="button" class="btn btn-ghost" id="pfPrev">Previous</button><span class="pf-page-label" id="pfPageLabel">Page 1 of 1</span><button type="button" class="btn btn-ghost" id="pfNext">Next</button></div><div class="pf-canvas-wrap" id="pfCanvasWrap"><canvas id="pfCanvas" tabindex="0" role="application" aria-label="Page editor. Drag to crop, or drag the content to place it. Arrow keys nudge in Move."></canvas></div><p class="pf-sheet" id="pfSheet"></p><p class="pf-note" id="pfHint"></p><div class="pf-actions"><button type="button" class="btn btn-ghost" id="pfA4">Make all pages A4</button><button type="button" class="btn btn-ghost" id="pfCenter">Center</button><button type="button" class="btn btn-ghost" id="pfAuto">Auto fit &amp; center</button><button type="button" class="btn btn-ghost" id="pfResetCrop">Reset crop</button></div><div class="options-grid" style="margin-top:12px;"><div><label class="option-label" for="pfScope">Apply crop, move and center to</label><select class="field" id="pfScope"><option value="page">This page</option><option value="all">All pages</option></select></div><div><label class="option-label" for="pfScale">Content size <span id="pfScaleLabel">100%</span></label><input type="range" id="pfScale" min="10" max="400" value="100" aria-valuemin="10" aria-valuemax="400" aria-valuenow="100"></div></div><p class="pf-note">The download matches this preview. Pages are saved as images, so text selection, links and forms are not kept. Anything outside the white sheet is cut off. Wide pages become landscape A4.</p></div>${progressUI()}${processBtnUI('pfBtn', 'Download fitted PDF')}</div>`,
+  init(root) {
+    const A4W = PAGE_SIZES.A4[0], A4H = PAGE_SIZES.A4[1];
+    let ab = null, pdf = null, pages = [], index = 0, mode = 'crop', closed = false, syncing = false;
+    let renderToken = 0, chain = Promise.resolve();
+    const canvas = $('#pfCanvas', root);
+    const input = $('#pfIn', root), zone = $('label[for="pfIn"]', root);
+
+    function enqueue(fn) {
+      const run = chain.then(fn, fn);
+      chain = run.then(() => {}, () => {});
+      return run;
+    }
+    function clamp(n, a, b) { return Math.min(b, Math.max(a, n)); }
+    function current() { return pages[index] || null; }
+    function targets() {
+      if (!pages.length) return [];
+      return $('#pfScope', root).value === 'all' ? pages : [pages[index]];
+    }
+    function markDirty() {
+      hideResult(root);
+      const button = $('#pfBtn', root);
+      if (button && ab) button.disabled = false;
+    }
+    function isFullCrop(p) {
+      return p.crop.x < 0.75 && p.crop.y < 0.75 && (p.visW - p.crop.x - p.crop.w) < 0.75 && (p.visH - p.crop.y - p.crop.h) < 0.75;
+    }
+    function sheetName(p) {
+      if (Math.abs(p.outW - A4W) < 0.6 && Math.abs(p.outH - A4H) < 0.6) return 'A4 portrait';
+      if (Math.abs(p.outW - A4H) < 0.6 && Math.abs(p.outH - A4W) < 0.6) return 'A4 landscape';
+      return Math.round(p.outW) + ' × ' + Math.round(p.outH) + ' pt';
+    }
+    function geometry(p) {
+      const wrap = $('#pfCanvasWrap', root);
+      const maxW = Math.max(240, (wrap.clientWidth || 720) - 16);
+      const maxH = Math.min(520, Math.max(260, window.innerHeight * 0.46));
+      const D = Math.min(maxW / p.outW, maxH / p.outH);
+      const pad = 26;
+      return { D, pad, cssW: p.outW * D + pad * 2, cssH: p.outH * D + pad * 2 };
+    }
+    function fullBox(geom, p) {
+      return {
+        x: geom.pad + p.originX * geom.D,
+        y: geom.pad + (p.outH - (p.originY + p.visH * p.scale)) * geom.D,
+        w: p.visW * p.scale * geom.D,
+        h: p.visH * p.scale * geom.D
+      };
+    }
+    function cropBox(geom, p) {
+      return {
+        x: geom.pad + (p.originX + p.crop.x * p.scale) * geom.D,
+        y: geom.pad + (p.outH - (p.originY + (p.visH - p.crop.y) * p.scale)) * geom.D,
+        w: p.crop.w * p.scale * geom.D,
+        h: p.crop.h * p.scale * geom.D
+      };
+    }
+    function inside(pos, box) {
+      return pos.x >= box.x && pos.y >= box.y && pos.x <= box.x + box.w && pos.y <= box.y + box.h;
+    }
+    function handlePoints(box) {
+      return {
+        nw: [box.x, box.y], n: [box.x + box.w / 2, box.y], ne: [box.x + box.w, box.y],
+        e: [box.x + box.w, box.y + box.h / 2], se: [box.x + box.w, box.y + box.h],
+        s: [box.x + box.w / 2, box.y + box.h], sw: [box.x, box.y + box.h], w: [box.x, box.y + box.h / 2]
+      };
+    }
+    function hitHandle(pos, box) {
+      const pts = handlePoints(box);
+      for (const name of ['nw', 'n', 'ne', 'e', 'se', 's', 'sw', 'w']) {
+        const [hx, hy] = pts[name];
+        if (Math.hypot(pos.x - hx, pos.y - hy) <= 11) return name;
+      }
+      return null;
+    }
+    function toVisual(pos, p, geom) {
+      const full = fullBox(geom, p);
+      return {
+        x: (pos.x - full.x) / (p.scale * geom.D),
+        y: (pos.y - full.y) / (p.scale * geom.D)
+      };
+    }
+    function setScale(p, next) {
+      next = clamp(next, 0.1, 4);
+      const cx = p.originX + (p.crop.x + p.crop.w / 2) * p.scale;
+      const cy = p.originY + (p.visH - (p.crop.y + p.crop.h / 2)) * p.scale;
+      p.scale = next;
+      p.originX = cx - (p.crop.x + p.crop.w / 2) * p.scale;
+      p.originY = cy - (p.visH - (p.crop.y + p.crop.h / 2)) * p.scale;
+    }
+    function centerPage(p) {
+      const drawW = p.crop.w * p.scale, drawH = p.crop.h * p.scale;
+      p.originX = (p.outW - drawW) / 2 - p.crop.x * p.scale;
+      p.originY = (p.outH - drawH) / 2 - (p.visH - p.crop.y - p.crop.h) * p.scale;
+    }
+    function autoFit(p) {
+      if (p.crop.w < 8 || p.crop.h < 8) return;
+      p.scale = Math.min(p.outW / p.crop.w, p.outH / p.crop.h);
+      centerPage(p);
+    }
+    function applyMargins(p, m) {
+      let left = Math.max(0, m.left), top = Math.max(0, m.top);
+      let right = Math.max(0, m.right), bottom = Math.max(0, m.bottom);
+      if (left + right > p.visW - 8) { const s = (p.visW - 8) / Math.max(left + right, 0.001); left *= s; right *= s; }
+      if (top + bottom > p.visH - 8) { const s = (p.visH - 8) / Math.max(top + bottom, 0.001); top *= s; bottom *= s; }
+      p.crop = { x: left, y: top, w: p.visW - left - right, h: p.visH - top - bottom };
+    }
+    function shareCrop() {
+      const p = current();
+      if (!p || $('#pfScope', root).value !== 'all') return;
+      const margins = { left: p.crop.x, top: p.crop.y, right: p.visW - p.crop.x - p.crop.w, bottom: p.visH - p.crop.y - p.crop.h };
+      pages.forEach(other => { if (other !== p) applyMargins(other, margins); });
+    }
+    function resized(p, handle, start, v) {
+      let x = start.x, y = start.y, r = start.x + start.w, b = start.y + start.h;
+      const vx = clamp(v.x, 0, p.visW), vy = clamp(v.y, 0, p.visH);
+      if (handle.includes('w')) x = vx;
+      if (handle.includes('e')) r = vx;
+      if (handle.includes('n')) y = vy;
+      if (handle.includes('s')) b = vy;
+      if (r < x) { const t = x; x = r; r = t; }
+      if (b < y) { const t = y; y = b; b = t; }
+      if (r - x < 8) { if (handle.includes('w')) x = r - 8; else r = x + 8; }
+      if (b - y < 8) { if (handle.includes('n')) y = b - 8; else b = y + 8; }
+      x = clamp(x, 0, p.visW - 8); y = clamp(y, 0, p.visH - 8);
+      r = clamp(r, x + 8, p.visW); b = clamp(b, y + 8, p.visH);
+      return { x, y, w: r - x, h: b - y };
+    }
+    function updateChrome() {
+      const p = current();
+      $('#pfPageLabel', root).textContent = p ? `Page ${index + 1} of ${pages.length}` : 'Page 1 of 1';
+      $('#pfPrev', root).disabled = index <= 0;
+      $('#pfNext', root).disabled = !pages.length || index >= pages.length - 1;
+      $('#pfModeCrop', root).classList.toggle('active', mode === 'crop');
+      $('#pfModeMove', root).classList.toggle('active', mode === 'move');
+      $('#pfModeCrop', root).setAttribute('aria-pressed', mode === 'crop' ? 'true' : 'false');
+      $('#pfModeMove', root).setAttribute('aria-pressed', mode === 'move' ? 'true' : 'false');
+      canvas.classList.toggle('moving', mode === 'move');
+      $('#pfHint', root).textContent = mode === 'crop'
+        ? 'Drag on the page to select what to keep. Drag inside the box to move it, or drag a handle to resize. The dimmed area is left out.'
+        : 'Drag the kept content to place it on the sheet. Arrow keys nudge it; hold Shift for a larger step.';
+      if (!p) return;
+      $('#pfSheet', root).textContent = 'Sheet: ' + sheetName(p) + (isFullCrop(p) ? ' · full page kept' : ' · cropped');
+      canvas.dataset.sheet = Math.round(p.outW) + 'x' + Math.round(p.outH);
+      syncing = true;
+      const pct = Math.round(p.scale * 100);
+      $('#pfScale', root).value = String(pct);
+      $('#pfScale', root).setAttribute('aria-valuenow', String(pct));
+      $('#pfScaleLabel', root).textContent = pct + '%';
+      syncing = false;
+    }
+    function paint() {
+      const p = current();
+      if (!p) return;
+      const geom = geometry(p);
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      canvas.width = Math.max(1, Math.round(geom.cssW * dpr));
+      canvas.height = Math.max(1, Math.round(geom.cssH * dpr));
+      canvas.style.width = geom.cssW + 'px';
+      canvas.style.height = geom.cssH + 'px';
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, geom.cssW, geom.cssH);
+      ctx.fillStyle = '#e8eef6';
+      ctx.fillRect(0, 0, geom.cssW, geom.cssH);
+      ctx.save();
+      ctx.shadowColor = 'rgba(15,23,42,0.16)';
+      ctx.shadowBlur = 14;
+      ctx.shadowOffsetY = 5;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(geom.pad, geom.pad, p.outW * geom.D, p.outH * geom.D);
+      ctx.restore();
+      const full = fullBox(geom, p);
+      const kept = cropBox(geom, p);
+      if (p.bitmap) {
+        ctx.save();
+        ctx.globalAlpha = 0.32;
+        ctx.drawImage(p.bitmap, full.x, full.y, full.w, full.h);
+        ctx.restore();
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(kept.x, kept.y, Math.max(kept.w, 0), Math.max(kept.h, 0));
+        ctx.clip();
+        ctx.drawImage(p.bitmap, full.x, full.y, full.w, full.h);
+        ctx.restore();
+      }
+      ctx.strokeStyle = '#64748b';
+      ctx.lineWidth = 1.25;
+      ctx.strokeRect(geom.pad + 0.5, geom.pad + 0.5, p.outW * geom.D - 1, p.outH * geom.D - 1);
+      ctx.strokeStyle = mode === 'crop' ? '#2563eb' : '#0f766e';
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash(mode === 'crop' ? [] : [5, 4]);
+      ctx.strokeRect(kept.x, kept.y, kept.w, kept.h);
+      ctx.setLineDash([]);
+      if (mode === 'crop') {
+        ctx.fillStyle = '#2563eb';
+        for (const point of Object.values(handlePoints(kept))) {
+          ctx.fillRect(point[0] - 4, point[1] - 4, 8, 8);
+        }
+      }
+    }
+    function pointerPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const geom = geometry(current());
+      return {
+        x: (e.clientX - rect.left) * (geom.cssW / rect.width),
+        y: (e.clientY - rect.top) * (geom.cssH / rect.height)
+      };
+    }
+    async function renderVisual(doc, pageIndex, scale) {
+      const page = await doc.getPage(pageIndex + 1);
+      const vp = page.getViewport({ scale });
+      const cv = document.createElement('canvas');
+      cv.width = Math.max(1, Math.ceil(vp.width));
+      cv.height = Math.max(1, Math.ceil(vp.height));
+      const ctx = cv.getContext('2d', { alpha: false });
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, cv.width, cv.height);
+      await page.render({ canvasContext: ctx, viewport: vp, background: 'white' }).promise;
+      return cv;
+    }
+    function showPage(next) {
+      if (!pages.length) return;
+      index = clamp(next, 0, pages.length - 1);
+      const token = ++renderToken;
+      const pageIndex = index;
+      updateChrome();
+      paint();
+      enqueue(async () => {
+        if (closed || token !== renderToken) return;
+        const p = pages[pageIndex];
+        if (!p.bitmap) {
+          const scale = Math.min(1.5, 1200 / Math.max(p.visW, p.visH));
+          const bitmap = await renderVisual(pdf, pageIndex, scale);
+          if (closed || token !== renderToken) { bitmap.width = bitmap.height = 0; return; }
+          p.bitmap = bitmap;
+        }
+        pages.forEach((page, n) => {
+          if (n !== pageIndex && page.bitmap) { page.bitmap.width = page.bitmap.height = 0; page.bitmap = null; }
+        });
+        if (pageIndex === index) { canvas.dataset.ready = '1'; updateChrome(); paint(); }
+      }).catch(e => { if (!closed) toast('Preview failed: ' + e.message, 'error'); });
+    }
+    function dropBitmap(cv) { if (cv) { cv.width = cv.height = 0; } }
+
+    let drag = null;
+    canvas.addEventListener('pointerdown', e => {
+      const p = current();
+      if (!p || e.button !== 0 || root.dataset.processing === 'true') return;
+      canvas.setPointerCapture(e.pointerId);
+      const pos = pointerPos(e);
+      const geom = geometry(p);
+      if (mode === 'move') {
+        if (!inside(pos, cropBox(geom, p))) return;
+        drag = { type: 'move', x: pos.x, y: pos.y };
+        return;
+      }
+      const kept = cropBox(geom, p);
+      const handle = hitHandle(pos, kept);
+      if (handle) { drag = { type: 'resize', handle, start: { ...p.crop } }; return; }
+      const full = fullBox(geom, p);
+      if (!inside(pos, full)) return;
+      if (!isFullCrop(p) && inside(pos, kept)) { drag = { type: 'movecrop', x: pos.x, y: pos.y }; return; }
+      const visual = toVisual(pos, p, geom);
+      drag = { type: 'draw', x0: visual.x, y0: visual.y, start: { ...p.crop } };
+    });
+    canvas.addEventListener('pointermove', e => {
+      const p = current();
+      if (!drag || !p) return;
+      const pos = pointerPos(e);
+      const geom = geometry(p);
+      if (drag.type === 'move') {
+        const dx = (pos.x - drag.x) / geom.D;
+        const dy = -(pos.y - drag.y) / geom.D;
+        drag.x = pos.x; drag.y = pos.y;
+        targets().forEach(page => { page.originX += dx; page.originY += dy; });
+      } else if (drag.type === 'movecrop') {
+        const dx = (pos.x - drag.x) / (p.scale * geom.D);
+        const dy = (pos.y - drag.y) / (p.scale * geom.D);
+        drag.x = pos.x; drag.y = pos.y;
+        p.crop.x = clamp(p.crop.x + dx, 0, p.visW - p.crop.w);
+        p.crop.y = clamp(p.crop.y + dy, 0, p.visH - p.crop.h);
+      } else if (drag.type === 'resize') {
+        p.crop = resized(p, drag.handle, drag.start, toVisual(pos, p, geom));
+      } else if (drag.type === 'draw') {
+        const visual = toVisual(pos, p, geom);
+        const x = clamp(Math.min(drag.x0, visual.x), 0, p.visW);
+        const y = clamp(Math.min(drag.y0, visual.y), 0, p.visH);
+        const r = clamp(Math.max(drag.x0, visual.x), 0, p.visW);
+        const b = clamp(Math.max(drag.y0, visual.y), 0, p.visH);
+        p.crop = { x, y, w: r - x, h: b - y };
+      }
+      markDirty();
+      updateChrome();
+      paint();
+    });
+    function endDrag() {
+      const p = current();
+      if (!drag || !p) { drag = null; return; }
+      if (drag.type === 'draw' && (p.crop.w < 8 || p.crop.h < 8)) p.crop = drag.start;
+      if (drag.type === 'draw' || drag.type === 'resize' || drag.type === 'movecrop') shareCrop();
+      drag = null;
+      updateChrome();
+      paint();
+    }
+    canvas.addEventListener('pointerup', endDrag);
+    canvas.addEventListener('pointercancel', endDrag);
+    canvas.addEventListener('keydown', e => {
+      const p = current();
+      if (!p || mode !== 'move' || root.dataset.processing === 'true') return;
+      if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) return;
+      e.preventDefault();
+      const step = e.shiftKey ? 10 : 1;
+      const dx = e.key === 'ArrowLeft' ? -step : e.key === 'ArrowRight' ? step : 0;
+      const dy = e.key === 'ArrowUp' ? step : e.key === 'ArrowDown' ? -step : 0;
+      targets().forEach(page => { page.originX += dx; page.originY += dy; });
+      markDirty();
+      paint();
+    });
+    $('#pfModeCrop', root).addEventListener('click', () => { mode = 'crop'; updateChrome(); paint(); });
+    $('#pfModeMove', root).addEventListener('click', () => { mode = 'move'; updateChrome(); paint(); });
+    $('#pfPrev', root).addEventListener('click', () => showPage(index - 1));
+    $('#pfNext', root).addEventListener('click', () => showPage(index + 1));
+    $('#pfA4', root).addEventListener('click', () => {
+      if (!pages.length) return;
+      pages.forEach(p => {
+        if (p.visW > p.visH + 0.5) { p.outW = A4H; p.outH = A4W; }
+        else { p.outW = A4W; p.outH = A4H; }
+      });
+      markDirty();
+      updateChrome();
+      paint();
+      toast('Every page is now A4. Drag the content, or use Center / Auto fit & center.', 'info', 2200);
+    });
+    $('#pfCenter', root).addEventListener('click', () => {
+      targets().forEach(centerPage);
+      markDirty(); updateChrome(); paint();
+    });
+    $('#pfAuto', root).addEventListener('click', () => {
+      targets().forEach(autoFit);
+      markDirty(); updateChrome(); paint();
+    });
+    $('#pfResetCrop', root).addEventListener('click', () => {
+      targets().forEach(p => { p.crop = { x: 0, y: 0, w: p.visW, h: p.visH }; });
+      markDirty(); updateChrome(); paint();
+    });
+    $('#pfScale', root).addEventListener('input', () => {
+      if (syncing || !current()) return;
+      const next = Number($('#pfScale', root).value) / 100;
+      targets().forEach(p => setScale(p, next));
+      markDirty();
+      $('#pfScaleLabel', root).textContent = Math.round(next * 100) + '%';
+      $('#pfScale', root).setAttribute('aria-valuenow', String(Math.round(next * 100)));
+      paint();
+    });
+    const onResize = () => { if (current() && root.dataset.processing !== 'true') paint(); };
+    window.addEventListener('resize', onResize);
+
+    bindDrop(zone, input, async fl => {
+      const f = fl[0]; if (!f) return;
+      if (!PdfJsReady) return toast('pdf.js not loaded', 'error');
+      ab = await readAB(f);
+      if (pdf) await pdf.destroy();
+      pdf = await pdfjsLib.getDocument({ data: ab.slice(0), isEvalSupported: false }).promise;
+      pages.forEach(p => dropBitmap(p.bitmap));
+      pages = [];
+      for (let i = 1; i <= pdf.numPages; i++) {
+        const vp = (await pdf.getPage(i)).getViewport({ scale: 1 });
+        pages.push({
+          visW: vp.width, visH: vp.height,
+          crop: { x: 0, y: 0, w: vp.width, h: vp.height },
+          originX: 0, originY: 0, scale: 1,
+          outW: vp.width, outH: vp.height, bitmap: null
+        });
+      }
+      $('#pfStage', root).hidden = false;
+      $('#pfInfo', root).textContent = `${f.name} — ${pages.length} page${pages.length === 1 ? '' : 's'}`;
+      $('#pfBtn', root).disabled = false;
+      canvas.dataset.ready = '0';
+      hideResult(root);
+      showPage(0);
+    });
+
+    $('#pfBtn', root).addEventListener('click', () => {
+      if (!pdf || !pages.length) return;
+      $('#pfBtn', root).disabled = true;
+      hideResult(root);
+      setProgress(root, 4, 'Building pages…');
+      enqueue(async () => {
+        const out = await PDFLib.PDFDocument.create();
+        for (let i = 0; i < pages.length; i++) {
+          if (closed) return;
+          const p = pages[i];
+          setProgress(root, 4 + (i / pages.length) * 88, `Placing page ${i + 1} of ${pages.length}…`);
+          if (!(p.crop.w >= 8 && p.crop.h >= 8 && p.outW > 0 && p.outH > 0 && p.scale > 0)) throw new Error('Each crop has to stay inside its page.');
+          const scale = Math.min(2, 2400 / Math.max(p.visW, p.visH));
+          const full = await renderVisual(pdf, i, scale);
+          const sx = clamp(Math.round(p.crop.x * scale), 0, full.width - 1);
+          const sy = clamp(Math.round(p.crop.y * scale), 0, full.height - 1);
+          const sw = clamp(Math.round(p.crop.w * scale), 1, full.width - sx);
+          const sh = clamp(Math.round(p.crop.h * scale), 1, full.height - sy);
+          const piece = document.createElement('canvas');
+          piece.width = sw; piece.height = sh;
+          piece.getContext('2d').drawImage(full, sx, sy, sw, sh, 0, 0, sw, sh);
+          dropBitmap(full);
+          const jpgBytes = await (await fetch(piece.toDataURL('image/jpeg', 0.92))).arrayBuffer();
+          dropBitmap(piece);
+          const image = await out.embedJpg(jpgBytes);
+          const dest = out.addPage([p.outW, p.outH]);
+          dest.drawImage(image, {
+            x: p.originX + p.crop.x * p.scale,
+            y: p.originY + (p.visH - p.crop.y - p.crop.h) * p.scale,
+            width: p.crop.w * p.scale,
+            height: p.crop.h * p.scale
+          });
+        }
+        const resultBytes = await out.save();
+        setProgress(root, 100, 'Ready!');
+        hideProgress(root);
+        showResult(root, `Fitted ${pages.length} page${pages.length === 1 ? '' : 's'}`, 'Image pages matching the preview. Review before sharing.', () => {
+          downloadBytes(resultBytes, 'fitted.pdf');
+          toast('Downloaded fitted.pdf', 'success');
+        });
+      }).catch(e => { if (!closed) { toast('Failed: ' + e.message, 'error'); hideProgress(root); } });
+    });
+
+    return () => {
+      closed = true;
+      renderToken++;
+      pages.forEach(p => dropBitmap(p.bitmap));
+      window.removeEventListener('resize', onResize);
+      if (pdf) pdf.destroy();
+    };
+  }
+};
+
 const toolSign = {
   html: `<div>${dropUI('sgIn', 'Drop a PDF', 'Then upload your signature')}<div id="sgInfo" style="font-size:12px; color:var(--text-muted); margin-top:10px;"></div><div class="page-thumbs" id="sgThumbs" style="display:none;"></div><div style="margin-top:16px;"><label class="option-label">Signature Image</label><label for="sgSig" class="drop-zone" style="padding:16px;"><p class="drop-zone-sub">Click to upload PNG/JPG</p></label><input type="file" id="sgSig" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;" accept="image/*"></div><div id="sgPrev" style="margin-top:10px;"></div><div class="options-grid" style="margin-top:16px;"><div><label class="option-label">Position</label><select class="field" id="sgP"><option value="br">Bottom Right</option><option value="bl">Bottom Left</option><option value="bc">Bottom Center</option><option value="tr">Top Right</option></select></div><div><label class="option-label">Width %</label><input type="number" id="sgW" class="field" value="25" min="5" max="80"></div><div><label class="option-label">Pages</label><input type="text" id="sgPg" class="field" value="last" placeholder="last, first, all, 1,3"></div></div>${progressUI()}${processBtnUI('sgBtn', 'Sign PDF')}</div>`,
   init(root) {
@@ -2645,6 +3136,7 @@ const TOOLS = [
 {"id": "numbers", "name": "Page Numbers", "desc": "Add page numbers to your document.", "cat": "edit", "color": "blue", "icon": "numbers", tool: toolNumbers},
 {"id": "watermark", "name": "Watermark PDF", "desc": "Add a text watermark to each page.", "cat": "edit", "color": "pink", "icon": "watermark", tool: toolWatermark},
 {"id": "crop", "name": "Crop PDF", "desc": "Trim visible margins; hidden content is not deleted.", "cat": "edit", "color": "teal", "icon": "crop", tool: toolCrop},
+{"id": "pagefit", "name": "Fit & Crop", "desc": "Select a live crop, make every page A4, then center or drag the content.", "cat": "edit", "color": "rose", "icon": "pagefit", tool: toolPageFit},
 {"id": "sign", "name": "Sign PDF", "desc": "Place a signature image; not a digital certificate.", "cat": "edit", "color": "green", "icon": "sign", tool: toolSign},
 {"id": "redact", "name": "Redact PDF", "desc": "Remove regions by rebuilding every page as an image.", "cat": "edit", "color": "red", "icon": "redact", tool: toolRedact},
 {"id": "ocr", "name": "OCR to Text", "desc": "Extract English text from scanned pages; review for errors.", "cat": "convert", "color": "amber", "icon": "ocr", tool: toolOCR},
@@ -2806,7 +3298,7 @@ function renderFavoritesView() {
    ============================================================ */
 const viewTitles = {
   home: { title: 'Home', sub: 'All tools · 100% in your browser' },
-  tools: { title: 'All Tools', sub: '17 tools · grouped by category' },
+  tools: { title: 'All Tools', sub: TOOLS.length + ' tools · grouped by category' },
   recent: { title: 'Recent', sub: 'Your recently used tools' },
   favorites: { title: 'Favorites', sub: 'Your saved tools' },
   cv: { title: 'CV Builder', sub: 'Live preview · Instant PDF export' },
@@ -3068,7 +3560,7 @@ document.addEventListener('keydown', e => {
   else if(!e.shiftKey && document.activeElement===last) {e.preventDefault();first?.focus();}
 });
 console.log('%c PDF Toolkit ready ', 'background:#3B82F6; color:#fff; font-weight:700; padding:6px 12px; border-radius:6px;');
-console.log('17 tools · 100% client-side · live previews · ' + TOOLS.length + ' loaded');
+console.log(TOOLS.length + ' tools · 100% client-side · live previews');
 </script>
 
 <script>
