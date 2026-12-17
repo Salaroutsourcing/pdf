@@ -1,4 +1,4 @@
-const CACHE = 'pdftk-static-v2';
+const CACHE = 'pdftk-static-v3';
 const CORE = ['/', '/index.html', '/manifest.json', '/vendor/pdf-lib.min.js', '/vendor/pdf.mjs', '/vendor/pdf.worker.mjs', '/vendor/jszip.min.js', '/vendor/html2pdf.bundle.min.js', '/vendor/tesseract.min.js', '/icon/web-app-manifest-192x192.png', '/icon/web-app-manifest-512x512.png'];
 self.addEventListener('install', event => event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE))));
 self.addEventListener('activate', event => event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('pdftk-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));

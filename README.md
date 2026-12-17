@@ -36,7 +36,7 @@ The browser tests exercise dashboard/tool initialization, PDF outputs, redaction
 
 ## Limits
 
-17 PDF tools plus a CV builder. Encrypted PDFs are rejected. Input checks cap each file at 100 MB and each selection at 200 MB; complex documents can exceed available memory below these limits. Compression and redaction rasterize pages and lose selectable text, forms, links and accessibility structure. Cropping hides content rather than deleting it. A signature image is not certificate-based signing. OCR exports English TXT with possible recognition errors; it does not produce a searchable PDF. CV/HTML exports are intended for print and do not promise ATS compatibility.
+18 PDF tools plus a CV builder. Encrypted PDFs are rejected. Input checks cap each file at 100 MB and each selection at 200 MB; complex documents can exceed available memory below these limits. Compression, redaction and Fit & Crop rasterize pages and lose selectable text, forms, links and accessibility structure. Cropping hides content rather than deleting it. Fit & Crop places a live crop on an A4 or original sheet; content outside the sheet is clipped. A signature image is not certificate-based signing. OCR exports English TXT with possible recognition errors; it does not produce a searchable PDF. CV/HTML exports are intended for print and do not promise ATS compatibility.
 
 All runtime scripts are served from the site. Google Fonts and the initial OCR model download still require external requests. Core offline use depends on a successful cache installation; the OCR language model needs an initial connection. Review every output before sharing important documents.
 
